@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RATTO FITNESS - Academia premium em Altamira. Transforme seu corpo e eleve sua mente com nossos programas de musculação, jiu-jitsu e artes marciais.">
+    <title>RATTO FITNESS | Academia Premium em Altamira - Transforme Seu Corpo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Framer Motion -->
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        }
+        
+        .gradient-dark {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pulse-btn {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5));
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .testimonial-quote {
+            position: relative;
+        }
+        
+        .testimonial-quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            color: rgba(255, 215, 0, 0.2);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+        
+        .cta-glow {
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+        }
+        
+        .stats-number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl md:text-3xl font-black text-gradient">RATTO FITNESS</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#servicos" class="text-gray-300 hover:text-yellow-500 transition-colors font-medium">Serviços</a>
+                    <a href="#depoimentos" class="text-gray-300 hover:text-yellow-500 transition-colors font-medium">Depoimentos</a>
+                    <a href="#faq" class="text-gray-300 hover:text-yellow-500 transition-colors font-medium">FAQ</a>
+                    <a href="#contato" class="text-gray-300 hover:text-yellow-500 transition-colors font-medium">Contato</a>
+                </div>
+                <a href="https://wa.me/5593991894969" target="_blank" class="gradient-gold text-black px-6 py-3 rounded-lg font-bold hover:opacity-90 transition-opacity">
+                    Agende sua Aula
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBapFxqmCKcoSDHOMcg2dpZ0lzOYqeF4EwHfKIQog2ymBp3BNkap2-DLXR9lmxEXiTiIwdrR6K2b--rn55xGcBonG_bMDmy8N7exDeSbqf71oGFTU1Qw5An_Xwv0VjDgFSog4-r2_vCilwWnd-OZ3KdWYSK-GkK8KxAx8OvkzdGqXSbx_qkSjnURUbSGze1VfhVOnr92Yi7U8_jhhAIY2q90RmfoqftKZtbcNWJ2C-WDXB87NUDCOO9MnhlY4ACGHhNjokh2qBFUbfX" 
+                 alt="RATTO FITNESS Gym" 
+                 class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-6 fade-in-up">
+                <span class="inline-block gradient-gold text-black px-6 py-2 rounded-full font-bold text-sm tracking-wider uppercase">
+                    O Clube do Bem-Estar em Altamira
+                </span>
+            </div>
+            
+            <h2 class="hero-title text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight fade-in-up" style="animation-delay: 0.1s;">
+                TRANSFORME SEU CORPO,<br>
+                <span class="text-gradient">ELEVE SUA MENTE.</span>
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed fade-in-up" style="animation-delay: 0.2s;">
+                A academia premium de Altamira com equipamentos de elite, profissionais capacitados e ambiente exclusivo para você alcançar resultados extraordinários.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in-up" style="animation-delay: 0.3s;">
+                <a href="https://wa.me/5593991894969?text=Olá! Gostaria de agendar uma aula experimental na RATTO FITNESS" 
+                   target="_blank" 
+                   class="pulse-btn gradient-gold text-black px-10 py-5 rounded-lg font-black text-lg uppercase tracking-wide hover:scale-105 transition-transform cta-glow inline-flex items-center gap-2">
+                    <i data-lucide="zap" class="w-6 h-6"></i>
+                    Aula Experimental Grátis
+                </a>
+                <a href="#servicos" 
+                   class="border-2 border-yellow-500 text-yellow-500 px-10 py-5 rounded-lg font-bold text-lg uppercase tracking-wide hover:bg-yellow-500 hover:text-black transition-all inline-flex items-center gap-2">
+                    <i data-lucide="chevron-down" class="w-6 h-6"></i>
+                    Conhecer Modalidades
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-yellow-500"></i>
+        </div>
+    </section>
+    
+    <!-- Social Proof Stats -->
+    <section class="py-20 gradient-dark border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in-up">
+                    <div class="stats-number text-5xl md:text-6xl text-gradient mb-2">500+</div>
+                    <div class="text-gray-400 font-medium">Alunos Ativos</div>
+                </div>
+                <div class="fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="stats-number text-5xl md:text-6xl text-gradient mb-2">5.0</div>
+                    <div class="text-gray-400 font-medium">Avaliação Google</div>
+                </div>
+                <div class="fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="stats-number text-5xl md:text-6xl text-gradient mb-2">8+</div>
+                    <div class="text-gray-400 font-medium">Anos de História</div>
+                </div>
+                <div class="fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="stats-number text-5xl md:text-6xl text-gradient mb-2">4</div>
+                    <div class="text-gray-400 font-medium">Modalidades</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Problem/Agitation -->
+    <section class="py-24 bg-gray-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    Cansado de <span class="text-red-500">Não Ver Resultados?</span>
+                </h2>
+                <p class="text-xl text-gray-400 leading-relaxed">
+                    Você já tentou treinar sozinho, mas falta motivação, orientação profissional e um ambiente que realmente te inspire a superar seus limites?
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="x-circle" class="w-10 h-10 text-red-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-red-500">Falta de Estrutura</h3>
+                    <p class="text-gray-400">Equipamentos ultrapassados que não entregam resultado</p>
+                </div>
+                
+                <div class="text-center fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="users-x" class="w-10 h-10 text-red-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-red-500">Sem Acompanhamento</h3>
+                    <p class="text-gray-400">Treinar sem orientação profissional é perder tempo</p>
+                </div>
+                
+                <div class="text-center fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="trending-down" class="w-10 h-10 text-red-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-red-500">Zero Motivação</h3>
+                    <p class="text-gray-400">Ambiente sem energia que te faz desistir</p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border-l-4 border-yellow-500 p-8 rounded-lg fade-in-up">
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                    <i data-lucide="check-circle" class="w-8 h-8 text-yellow-500"></i>
+                    A RATTO FITNESS é a Solução
+                </h3>
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    Equipamentos de última geração, profissionais extremamente capacitados e um ambiente que te motiva todos os dias. Aqui você não apenas treina, você se transforma em uma versão superior de si mesmo.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="servicos" class="py-24 gradient-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="inline-block gradient-gold text-black px-4 py-2 rounded-full font-bold text-sm tracking-wider uppercase mb-4">
+                    Nossas Modalidades
+                </span>
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    ESCOLHA SEU <span class="text-gradient">CAMINHO</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Programas de treinamento personalizados com foco em resultados reais e sustentáveis
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Musculação -->
+                <div class="service-card hover-lift card-shadow bg-gray-800 rounded-2xl overflow-hidden fade-in-up">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnBd_hAKZFoKF1kYbDjWzENSoR5-cEkqKTM6mcwhtJBMVJzFnvsFCiEstGB1lsr8OuMpVMdHRsEQ5O85XFMUYDuN_wpjAuSDhupa9Qc2Z_pDWtGm-iJgUC8fmuBdliiFf6D12MErTAX9xv7DtnLokM4-1BrR-7dzg-uuxRP7KI7xcdGEy-qvH9RZQjZjOWkX6SRNfWg5-gyYhzciXTuTLZggUbqW5aTiU6Yw--toYNgPJuR37hTyClm8xBbTzAmOsOr2WnmAN7w_vM" 
+                             alt="Musculação RATTO FITNESS" 
+                             class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="service-icon w-16 h-16 gradient-gold rounded-xl flex items-center justify-center mb-4">
+                            <i data-lucide="dumbbell" class="w-8 h-8 text-black"></i>
+                        </div>
+                        <h3 class="text-3xl font-black mb-4 uppercase">Musculação</h3>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            Treinamento de força com equipamentos de elite para hipertrofia, condicionamento físico e performance máxima. Acompanhamento profissional individualizado.
+                        </p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Avaliação física completa</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Treino personalizado</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Equipamentos premium</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Jiu-Jitsu -->
+                <div class="service-card hover-lift card-shadow bg-gray-800 rounded-2xl overflow-hidden fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcpQ7SGGClEOLlE90hJsfoqYPz3e7Ia_aZU432GObA2onfeJgXtDkzTOj2ynM7WP-E0TkfTkMhqZd6-D--ziRipvmcTk2IopMT6Rz2tKPXxNSnL6dxlppFT_DwD8mTPyx4ElyvdvEnbtwPFKG8_JSHn55gvAVKstSiPLjMf3Tv-TlWggoB21UAxAs9TeAI7GkeYxZOFEi76TeMTCs8Xa603q0QT6AInqSxNtxXLx8cjPu8YOUMdRr6Enk0_LzMMtz1H0HeQgFSwtBd" 
+                             alt="Jiu-Jitsu RATTO FITNESS" 
+                             class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="service-icon w-16 h-16 gradient-gold rounded-xl flex items-center justify-center mb-4">
+                            <i data-lucide="shield" class="w-8 h-8 text-black"></i>
+                        </div>
+                        <h3 class="text-3xl font-black mb-4 uppercase">Jiu-Jitsu</h3>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            Metodologia séria com clima de família. Desenvolva disciplina, técnica e condicionamento físico com professores graduados e experientes.
+                        </p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Turmas para todos os níveis</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Professores certificados</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Tatame profissional</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Artes Marciais -->
+                <div class="service-card hover-lift card-shadow bg-gray-800 rounded-2xl overflow-hidden fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBytfz-K3oZCyWyPzLydaZcyJEQ7DEtpRL4RdmQv8EmYy_-z1_3mlv1Wn2nQ2GiUM3V8Gr4HuwYD-JZ9oOgaGj2V9P8zdMBcM1c0n6vk3UoI8CN1PssBTB4yxqLziGKPfkgn5_x4Q-M_FKsOK-c8AYpPp4qhtTKpN4wLz1F7Uo_1ANbVWrjQTl6IIPH4pFFSTXoX96rnGLN3jorHMd2e73NEp1xDRxoZtzrklGouN6XhEBbKWt30UsfULeo9O6ibGxj9x5Pv-0cHGvc" 
+                             alt="Artes Marciais RATTO FITNESS" 
+                             class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="service-icon w-16 h-16 gradient-gold rounded-xl flex items-center justify-center mb-4">
+                            <i data-lucide="flame" class="w-8 h-8 text-black"></i>
+                        </div>
+                        <h3 class="text-3xl font-black mb-4 uppercase">Artes Marciais</h3>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            Desenvolva força, agilidade e autodefesa através de técnicas de boxe, muay thai e outras modalidades de combate com treinos intensos.
+                        </p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Treino funcional intenso</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Técnicas de autodefesa</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Condicionamento cardio</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Kids -->
+                <div class="service-card hover-lift card-shadow bg-gray-800 rounded-2xl overflow-hidden fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="relative h-64 overflow-hidden bg-gradient-to-br from-yellow-500/20 to-orange-500/20 flex items-center justify-center">
+                        <i data-lucide="heart" class="w-32 h-32 text-yellow-500/30"></i>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="service-icon w-16 h-16 gradient-gold rounded-xl flex items-center justify-center mb-4">
+                            <i data-lucide="smile" class="w-8 h-8 text-black"></i>
+                        </div>
+                        <h3 class="text-3xl font-black mb-4 uppercase">Modalidade Kids</h3>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            Desenvolvendo a próxima geração de atletas com foco em disciplina, coordenação motora, saúde e diversão em um ambiente seguro e acolhedor.
+                        </p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Professores especializados</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Desenvolvimento integral</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-500 mt-0.5"></i>
+                                <span class="text-gray-300">Ambiente lúdico e seguro</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section id="depoimentos" class="py-24 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="inline-block gradient-gold text-black px-4 py-2 rounded-full font-bold text-sm tracking-wider uppercase mb-4">
+                    Comunidade RATTO
+                </span>
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    RESULTADOS <span class="text-gradient">REAIS</span>
+                </h2>
+                <div class="flex justify-center gap-1 mb-4">
+                    <i data-lucide="star" class="w-8 h-8 text-yellow-500 fill-yellow-500"></i>
+                    <i data-lucide="star" class="w-8 h-8 text-yellow-500 fill-yellow-500"></i>
+                    <i data-lucide="star" class="w-8 h-8 text-yellow-500 fill-yellow-500"></i>
+                    <i data-lucide="star" class="w-8 h-8 text-yellow-500 fill-yellow-500"></i>
+                    <i data-lucide="star" class="w-8 h-8 text-yellow-500 fill-yellow-500"></i>
+                </div>
+                <p class="text-xl text-gray-400">Avaliação 5.0 estrelas no Google Maps</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="card-shadow bg-gray-800 rounded-2xl p-8 hover-lift fade-in-up border-t-4 border-yellow-500">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                    </div>
+                    <p class="testimonial-quote text-lg text-gray-300 italic mb-8 leading-relaxed">
+                        Melhor academia de Altamira. O ambiente é motivador e os profissionais são extremamente capacitados. Transformou minha rotina.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 gradient-gold rounded-full flex items-center justify-center">
+                            <span class="text-black font-black text-xl">KB</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-lg">Kamila Belizario</div>
+                            <div class="text-sm text-gray-500">Aluna desde 2023</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="card-shadow bg-gray-800 rounded-2xl p-8 hover-lift fade-in-up border-t-4 border-yellow-500" style="animation-delay: 0.1s;">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                    </div>
+                    <p class="testimonial-quote text-lg text-gray-300 italic mb-8 leading-relaxed">
+                        Equipamentos de primeira linha e limpeza impecável. Sinto-me em um clube exclusivo toda vez que venho treinar.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 gradient-gold rounded-full flex items-center justify-center">
+                            <span class="text-black font-black text-xl">SC</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-lg">Silvia Castro</div>
+                            <div class="text-sm text-gray-500">Aluna desde 2022</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="card-shadow bg-gray-800 rounded-2xl p-8 hover-lift fade-in-up border-t-4 border-yellow-500" style="animation-delay: 0.2s;">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                    </div>
+                    <p class="testimonial-quote text-lg text-gray-300 italic mb-8 leading-relaxed">
+                        O Jiu-Jitsu da Ratto é diferenciado. Metodologia séria e um clima de família entre os alunos. Recomendo para todos.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 gradient-gold rounded-full flex items-center justify-center">
+                            <span class="text-black font-black text-xl">JR</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-lg">JCR Rodrigues</div>
+                            <div class="text-sm text-gray-500">Aluno desde 2021</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 gradient-dark">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="inline-block gradient-gold text-black px-4 py-2 rounded-full font-bold text-sm tracking-wider uppercase mb-4">
+                    Perguntas Frequentes
+                </span>
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    TIRE SUAS <span class="text-gradient">DÚVIDAS</span>
+                </h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-gray-800 rounded-xl overflow-hidden fade-in-up">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center hover:bg-gray-750 transition-colors">
+                        <span class="font-bold text-lg">Posso fazer uma aula experimental?</span>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-yellow-500"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-gray-400 leading-relaxed">
+                        Sim! Oferecemos aula experimental gratuita para você conhecer nossa estrutura, profissionais e metodologia. Entre em contato pelo WhatsApp para agendar.
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 rounded-xl overflow-hidden fade-in-up" style="animation-delay: 0.1s;">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center hover:bg-gray-750 transition-colors">
+                        <span class="font-bold text-lg">Quais são os horários de funcionamento?</span>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-yellow-500"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-gray-400 leading-relaxed hidden">
+                        Funcionamos de segunda a sexta das 6h às 22h, e aos sábados das 8h às 12h. Temos horários flexíveis para todas as modalidades.
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 rounded-xl overflow-hidden fade-in-up" style="animation-delay: 0.2s;">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center hover:bg-gray-750 transition-colors">
+                        <span class="font-bold text-lg">Preciso ter experiência anterior?</span>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-yellow-500"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-gray-400 leading-relaxed hidden">
+                        Não! Temos turmas para todos os níveis, desde iniciantes até avançados. Nossos professores adaptam os treinos para cada aluno.
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 rounded-xl overflow-hidden fade-in-up" style="animation-delay: 0.3s;">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center hover:bg-gray-750 transition-colors">
+                        <span class="font-bold text-lg">Qual o diferencial da RATTO FITNESS?</span>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-yellow-500"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-gray-400 leading-relaxed hidden">
+                        Somos a única academia premium de Altamira com equipamentos de última geração, profissionais certificados e ambiente exclusivo. Nosso foco é resultado real e sustentável.
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 rounded-xl overflow-hidden fade-in-up" style="animation-delay: 0.4s;">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center hover:bg-gray-750 transition-colors">
+                        <span class="font-bold text-lg">Onde fica a academia?</span>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-yellow-500"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-gray-400 leading-relaxed hidden">
+                        Estamos localizados na Avenida João Coelho, 1496 - Brasília, Altamira - PA. Venha nos visitar!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Final Section -->
+    <section id="contato" class="py-24 gradient-gold relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-black rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-black rounded-full filter blur-3xl"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl md:text-7xl font-black text-black mb-8 leading-tight fade-in-up">
+                PRONTO PARA O SEU<br>
+                PRÓXIMO NÍVEL?
+            </h2>
+            
+            <p class="text-2xl md:text-3xl font-bold text-black/80 mb-12 fade-in-up" style="animation-delay: 0.1s;">
+                Agende sua aula experimental GRATUITA<br>
+                e descubra por que somos a referência em Altamira
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12 fade-in-up" style="animation-delay: 0.2s;">
+                <a href="https://wa.me/5593991894969?text=Olá! Quero agendar minha aula experimental GRATUITA na RATTO FITNESS" 
+                   target="_blank" 
+                   class="pulse-btn bg-black text-yellow-500 px-12 py-6 rounded-xl font-black text-xl uppercase tracking-wide hover:scale-105 transition-transform shadow-2xl inline-flex items-center gap-3">
+                    <i data-lucide="message-circle" class="w-7 h-7"></i>
+                    Falar no WhatsApp
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto fade-in-up" style="animation-delay: 0.3s;">
+                <div class="text-center">
+                    <i data-lucide="map-pin" class="w-8 h-8 text-black mx-auto mb-3"></i>
+                    <p class="font-bold text-black">Localização</p>
+                    <p class="text-black/70 text-sm">Av. João Coelho, 1496<br>Brasília, Altamira - PA</p>
+                </div>
+                
+                <div class="text-center">
+                    <i data-lucide="phone" class="w-8 h-8 text-black mx-auto mb-3"></i>
+                    <p class="font-bold text-black">WhatsApp</p>
+                    <p class="text-black/70 text-sm">(93) 99189-4969</p>
+                </div>
+                
+                <div class="text-center">
+                    <i data-lucide="clock" class="w-8 h-8 text-black mx-auto mb-3"></i>
+                    <p class="font-bold text-black">Horário</p>
+                    <p class="text-black/70 text-sm">Seg-Sex: 6h-22h<br>Sáb: 8h-12h</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-black text-gradient mb-2">RATTO FITNESS</h3>
+                <p class="text-gray-500 text-sm uppercase tracking-widest">Precision Engineering in Kinetic Performance</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-gray-800">
+                <p class="text-gray-500 text-xs uppercase tracking-wider">
+                    © 2024 RATTO FITNESS ACADEMIA. Todos os direitos reservados.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-500 hover:text-yellow-500 transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-yellow-500 transition-colors">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // FAQ Accordion
+        document.querySelectorAll('.faq-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('[data-lucide="chevron-down"]');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-content').forEach(otherContent => {
+                    if (otherContent !== content) {
+                        otherContent.classList.add('hidden');
+                    }
+                });
+                
+                // Toggle current FAQ
+                content.classList.toggle('hidden');
+                
+                // Rotate icon
+                if (content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+        
+        // Mobile Menu (if needed)
+        const createMobileMenu = () => {
+            const nav = document.querySelector('nav');
+            const menuButton = document.createElement('button');
+            menuButton.className = 'md:hidden text-white';
+            menuButton.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+            
+            // Add mobile menu logic here if needed
+        };
+    </script>
+</body>
+</html>
